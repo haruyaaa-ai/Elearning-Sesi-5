@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>403 Forbidden</title>
+  <link href="https://fonts.googleapis.com/css?family=Squada+One" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:500,600" rel="stylesheet">
+  
+  <style>
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #000000, #000000);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    p {
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: white;
+      margin: 3em 0 1em;
+      opacity: 0;
+      animation: fadedown .5s ease-in-out;
+      animation-delay: 1s;
+      animation-fill-mode: forwards;
+    }
+
+    h1 {
+      color: #ecdb35;
+      font-family: 'Squada One';
+      text-transform: uppercase;
+      font-size: 72px;
+      text-shadow: 0 3px red;
+      margin: 0;
+      transform: scale(0);
+      animation: zoomin 1s ease-in-out;
+      animation-delay: 2s;
+      animation-fill-mode: forwards;
+    }
+
+    h1 span {
+      display: inline-block;
+    }
+
+    h1 + p {
+      font-size: 20px;
+      letter-spacing: 2px;
+      max-width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      animation-delay: 3.5s;
+      text-transform: none;
+    }
+
+    button {
+      margin-top: 40px;
+      background-color: #ecdb35;
+      border: none;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-family: 'Montserrat', sans-serif;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #d4c02f;
+      transform: scale(1.05);
+    }
+
+    @keyframes zoomin {
+      0% { transform: scale(0); }
+      90% { transform: scale(1.1); }
+      95% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadedown {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+      }
+      90% {
+        transform: translate3d(0, 1px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <p>Welcome to 403:</p>
+  <h1>Forbidden resource</h1>
+  <p>Waduh... kamu baru aja nyelonong ke area terlarang nih 😅. Kayaknya pintu ini dikunci rapat sama penjaga server.<br><br>
+  Tenang aja, bukan salahmu kok! Mungkin kamu salah klik, atau link-nya udah expired. Bisa juga emang halaman ini cuma buat orang tertentu (kayak VIP gitu).<br><br>
+  Yuk balik lagi ke halaman utama sebelum penjaga server marah 🤭. Atau kalau kamu yakin harus ke sini, coba hubungi admin buat minta izin spesial!</p>
+
+  <!-- Tombol interaksi -->
+  <button onclick="showMessage()">Klik Aku!</button>
+
+  <script>
+    function norm(value, min, max) {
+      return (value - min) / (max - min);
+    }
+
+    function lerp(norm, min, max) {
+      return (max - min) * norm + min;
+    }
+
+    function map(value, sourceMin, sourceMax, destMin, destMax) {
+      return lerp(norm(value, sourceMin, sourceMax), destMin, destMax);
+    }
+
+    function map2(value, sourceMin, sourceMax, destMin, destMax, percent) {
+      return percent <= 0.5
+        ? map(value, sourceMin, sourceMax, destMin, destMax)
+        : map(value, sourceMin, sourceMax, destMax, destMin);
+    }
+
+    function fisheye(el) {
+      let text = el.innerText.trim(),
+          numberOfChars = text.length;
+
+      el.innerHTML =
+        "<span>" +
+        text
+          .split("")
+          .map(c => (c === " " ? "&nbsp;" : c))
+          .join("</span><span>") +
+        "</span>";
+
+      el.querySelectorAll("span").forEach((c, i) => {
+        const skew = map(i, 0, numberOfChars - 1, -15, 15),
+              scale = map2(i, 0, numberOfChars - 1, 1, 3, i / numberOfChars),
+              letterSpace = map2(i, 0, numberOfChars - 1, 5, 20, i / numberOfChars);
+
+        c.style.transform = "skew(" + skew + "deg) scale(1, " + scale + ")";
+        c.style.letterSpacing = letterSpace + "px";
+      });
+    }
+
+    fisheye(document.querySelector("h1"));
+
+    // Fungsi interaksi tombol
+    function showMessage() {
+      alert("Halo! Kamu baru aja menekan tombol 😄");
+    }
+  </script>
+</body>
+</html>
